@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #f4f0e8;
+  --chrome: #e8e4dc;
+  --ink: #1a1a1a;
+}
+
+@theme inline {
+  --font-sans: var(--font-condensed), system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-condensed), system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+input,
+textarea,
+select,
+button {
+  font: inherit;
+}
