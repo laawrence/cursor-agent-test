@@ -150,7 +150,10 @@ export function EditorClient({ zineId }: EditorClientProps) {
     return <p className="p-6 text-center text-stone-500">Loading zine…</p>;
   }
 
-  const viewLink = `${window.location.origin}/z/${zineId}`;
+  const appOrigin =
+    process.env.NEXT_PUBLIC_APP_URL?.replace(/\/$/, "") ?? window.location.origin;
+  const viewLink = `${appOrigin}/z/${zineId}`;
+  const editLink = `${appOrigin}/e/${zineId}?key=${encodeURIComponent(editKey)}`;
 
   return (
     <div className="flex min-h-full flex-col bg-[#e8e4dc]">
@@ -389,7 +392,7 @@ export function EditorClient({ zineId }: EditorClientProps) {
           <p className="mt-4 text-sm text-stone-600">
             Edit link — anyone with this link can change your zine
           </p>
-          <CopyField value={window.location.href} />
+          <CopyField value={editLink} />
           <button
             type="button"
             className="mt-4 w-full rounded bg-stone-800 py-2 text-[#f4f0e8]"
